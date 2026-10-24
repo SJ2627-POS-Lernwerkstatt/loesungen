@@ -1,0 +1,19 @@
+{
+  "Station: speichern und lesen mit Address": 2,
+  "Station: address ist Pflicht": 1,
+  "Address: zip hat 4 bis 5 Zeichen": 1,
+  "Address: Spalten street, zip und city in der Tabelle STATION": 1,
+  "Bike: speichern und lesen": 2,
+  "Bike: type wird als Code gespeichert": 2,
+  "Bike: type ist Pflicht": 1,
+  "BikeTypeConverter: null-sicher": 1,
+  "Bike: inventoryNumber in einer Spalte": 1,
+  "InventoryNumber: gültige Werte": 1,
+  "InventoryNumber: ungültige Werte werden abgelehnt": 2,
+  "Station und Bikes gemeinsam speichern": 2,
+  "addBike setzt beide Seiten": 1,
+  "getBikes lässt sich von außen nicht ändern": 1,
+  "removeBike: das Bike bleibt erhalten": 1,
+  "Bike ohne Station speichern": 1,
+  "Fremdschlüssel fk_bike_station": 1
+}

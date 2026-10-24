@@ -1,0 +1,106 @@
+[
+  {
+    "name": "address without @Valid",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Station.java",
+    "find": "    @NotNull\n    @Valid\n    @Embedded",
+    "replace": "    @NotNull\n    @Embedded",
+    "fails": [
+      "Address: zip hat 4 bis 5 Zeichen"
+    ]
+  },
+  {
+    "name": "address optional",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Station.java",
+    "find": "    @NotNull\n    @Valid\n    @Embedded",
+    "replace": "    @Valid\n    @Embedded",
+    "fails": [
+      "Station: address ist Pflicht"
+    ]
+  },
+  {
+    "name": "type stored as ordinal",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/BikeTypeConverter.java",
+    "find": "@Converter(autoApply = true)",
+    "replace": "@Converter",
+    "fails": [
+      "Bike: type wird als Code gespeichert"
+    ]
+  },
+  {
+    "name": "converter not null-safe",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/BikeTypeConverter.java",
+    "find": "return type == null ? null : type.getCode();",
+    "replace": "return type.getCode();",
+    "fails": [
+      "BikeTypeConverter: null-sicher"
+    ]
+  },
+  {
+    "name": "inventory number prefix not checked",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/InventoryNumber.java",
+    "find": "if (!prefix.matches(\"[A-Z]{4}\")) {",
+    "replace": "if (prefix.length() != 4) {",
+    "fails": [
+      "InventoryNumber: ungültige Werte werden abgelehnt"
+    ]
+  },
+  {
+    "name": "no cascade",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Station.java",
+    "find": "@OneToMany(mappedBy = \"station\", cascade = CascadeType.PERSIST)",
+    "replace": "@OneToMany(mappedBy = \"station\")",
+    "fails": [
+      "Station und Bikes gemeinsam speichern"
+    ]
+  },
+  {
+    "name": "orphan removal",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Station.java",
+    "find": "@OneToMany(mappedBy = \"station\", cascade = CascadeType.PERSIST)",
+    "replace": "@OneToMany(mappedBy = \"station\", cascade = CascadeType.PERSIST, orphanRemoval = true)",
+    "fails": [
+      "removeBike: das Bike bleibt erhalten"
+    ]
+  },
+  {
+    "name": "addBike sets only the list",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Station.java",
+    "find": "        bikes.add(bike);\n        bike.setStation(this);",
+    "replace": "        bikes.add(bike);",
+    "fails": [
+      "addBike setzt beide Seiten",
+      "Station und Bikes gemeinsam speichern"
+    ]
+  },
+  {
+    "name": "getBikes returns the field",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Station.java",
+    "find": "return Collections.unmodifiableList(bikes);",
+    "replace": "return bikes;",
+    "fails": [
+      "getBikes lässt sich von außen nicht ändern"
+    ]
+  },
+  {
+    "name": "station required",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Bike.java",
+    "find": "@JoinColumn(name = \"station_id\", foreignKey",
+    "replace": "@JoinColumn(name = \"station_id\", nullable = false, foreignKey",
+    "fails": [
+      "Bike ohne Station speichern",
+      "Bike: speichern und lesen",
+      "Bike: type wird als Code gespeichert",
+      "Bike: inventoryNumber in einer Spalte",
+      "removeBike: das Bike bleibt erhalten"
+    ]
+  },
+  {
+    "name": "generated foreign key name",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Bike.java",
+    "find": "@JoinColumn(name = \"station_id\", foreignKey = @ForeignKey(name = \"fk_bike_station\"))",
+    "replace": "@JoinColumn(name = \"station_id\")",
+    "fails": [
+      "Fremdschlüssel fk_bike_station"
+    ]
+  }
+]
