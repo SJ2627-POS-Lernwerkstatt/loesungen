@@ -1,0 +1,16 @@
+{
+  "Station: speichern und lesen": 2,
+  "Station: protected Konstruktor ohne Parameter": 1,
+  "Station: name ist eindeutig": 1,
+  "Station: name höchstens 40 Zeichen": 1,
+  "Station: address höchstens 120 Zeichen": 1,
+  "Station: Pflichtfelder sind nicht null": 1,
+  "Bike: speichern und lesen": 2,
+  "Bike: protected Konstruktor ohne Parameter": 1,
+  "Bike: inventoryNumber ist eindeutig": 1,
+  "Bike: inventoryNumber hat genau 8 Zeichen": 1,
+  "Bike: model höchstens 64 Zeichen": 1,
+  "Bike: Pflichtfelder sind nicht null": 2,
+  "Bike: Spalte build_year": 1,
+  "Bike: purchasePrice mit Precision 7 und Scale 2": 1
+}

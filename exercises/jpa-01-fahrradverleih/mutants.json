@@ -1,0 +1,51 @@
+[
+  {
+    "name": "column named year",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Bike.java",
+    "find": "@Column(name = \"build_year\", nullable = false)",
+    "replace": "@Column(nullable = false)",
+    "fails": "all"
+  },
+  {
+    "name": "inventoryNumber without minimum length",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Bike.java",
+    "find": "@Size(min = 8, max = 8)",
+    "replace": "",
+    "fails": ["Bike: inventoryNumber hat genau 8 Zeichen"]
+  },
+  {
+    "name": "station name not unique",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Station.java",
+    "find": "@Column(length = 40, nullable = false, unique = true)",
+    "replace": "@Column(length = 40, nullable = false)",
+    "fails": ["Station: name ist eindeutig"]
+  },
+  {
+    "name": "station name too long allowed",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Station.java",
+    "find": "    @Size(max = 40)\n    @Column(length = 40, nullable = false, unique = true)",
+    "replace": "    @Column(nullable = false, unique = true)",
+    "fails": ["Station: name höchstens 40 Zeichen"]
+  },
+  {
+    "name": "price without precision",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Bike.java",
+    "find": "@Column(precision = 7, scale = 2, nullable = false)",
+    "replace": "@Column(nullable = false)",
+    "fails": ["Bike: purchasePrice mit Precision 7 und Scale 2"]
+  },
+  {
+    "name": "public no-args constructor",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Station.java",
+    "find": "    protected Station() {",
+    "replace": "    public Station() {",
+    "fails": ["Station: protected Konstruktor ohne Parameter"]
+  },
+  {
+    "name": "model nullable",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Bike.java",
+    "find": "    @NotNull\n    @Size(max = 64)\n    @Column(length = 64, nullable = false)",
+    "replace": "    @Size(max = 64)\n    @Column(length = 64)",
+    "fails": ["Bike: Pflichtfelder sind nicht null"]
+  }
+]
