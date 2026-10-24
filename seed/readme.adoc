@@ -22,13 +22,6 @@ The parts are:
 
 Rename file `YOUR-CLASS_YOUR-NAME.txt` with your class and name!
 
-== Theory Questions
-
-Rename and use `YOUR-NAME-answers-to-theory-questions.adoc`
-or `YOUR-NAME-answers-to-theory-questions.md` to hand-in/write
-your answers for theory questions.
-
-
 == Part 1 / Aufgabe 1
 
 Is about implementing a class
@@ -109,18 +102,13 @@ The build is based on https://gradle.org/[Gradle]
 
 Shared build configuration:
 
-* Java 26 toolchain,
-* lombok,
-* devtools,
-* JUnit 5,
-* Mockito agent,
+* Java 25 toolchain,
+* Spring Boot (devtools, validation),
+* JUnit Jupiter,
 * JaCoCo
 
-lives in the root [build.gradle.kts](./build.gradle.kts).
+lives in the convention plugin [buildSrc/src/main/kotlin/POS-exam-java-conventions.gradle.kts](./buildSrc/src/main/kotlin/POS-exam-java-conventions.gradle.kts).
 Dependency versions live in [gradle/libs.versions.toml](./gradle/libs.versions.toml).
-
-
-> `--project-cache-dir`) and into the root `build.gradle.kts`.
 
 === Commands
 

@@ -1,5 +1,3 @@
-import java.io.File
-
 plugins {
     java
     `kotlin-dsl`
@@ -7,13 +5,13 @@ plugins {
 
 java {
     toolchain {
-        languageVersion.set(JavaLanguageVersion.of(26))
+        languageVersion.set(JavaLanguageVersion.of(25))
     }
 }
 
 kotlin {
     jvmToolchain {
-        languageVersion.set(JavaLanguageVersion.of(26))
+        languageVersion.set(JavaLanguageVersion.of(25))
     }
 }
 
@@ -21,15 +19,6 @@ repositories {
     mavenLocal()
     mavenCentral()
 }
-
-val scratchRoot: File = run {
-    val os = System.getProperty("os.name").lowercase()
-    if (os.contains("windows")) File("C:/scratch") else File("/tmp/scratch")
-}
-
-layout.buildDirectory.set(layout.dir(providers.provider {
-    scratchRoot.resolve("gradle-try-me/${name}/build")
-}))
 
 dependencies {
     // Expose the generated version-catalog accessor (LibrariesForLibs) to precompiled script plugins.
