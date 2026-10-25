@@ -18,11 +18,11 @@ public class ConcertService {
         return Optional.empty();
     }
 
-    public ConcertView create(ConcertCreate concert) {
+    public ConcertView create(ConcertCreateCmd concert) {
         throw new UnsupportedOperationException("stub");
     }
 
-    public ConcertView replace(UUID reference, ConcertCreate concert) {
+    public ConcertView replace(UUID reference, ConcertCreateCmd concert) {
         throw new ConcertNotFoundException(reference);
     }
 
@@ -34,7 +34,7 @@ public class ConcertService {
         throw new ConcertNotFoundException(reference);
     }
 
-    public List<TicketView> order(UUID reference, TicketOrder order) {
+    public List<TicketView> order(UUID reference, TicketOrderCmd order) {
         throw new ConcertNotFoundException(reference);
     }
 

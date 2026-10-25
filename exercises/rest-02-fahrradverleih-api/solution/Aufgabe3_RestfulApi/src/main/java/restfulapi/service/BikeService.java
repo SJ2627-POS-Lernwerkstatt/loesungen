@@ -39,7 +39,7 @@ public class BikeService {
         throw new BikeNotFoundException(inventoryNumber);
     }
 
-    public RentalView rent(String inventoryNumber, RentalCreate rental) {
+    public RentalView rent(String inventoryNumber, RentalCreateCmd rental) {
         throw new BikeNotFoundException(inventoryNumber);
     }
 }

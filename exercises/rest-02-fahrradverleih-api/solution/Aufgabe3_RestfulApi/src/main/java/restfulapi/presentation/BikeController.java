@@ -13,7 +13,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import restfulapi.service.BikeService;
 import restfulapi.service.BikeView;
-import restfulapi.service.RentalCreate;
+import restfulapi.service.RentalCreateCmd;
 import restfulapi.service.RentalView;
 
 import java.util.ArrayList;
@@ -72,7 +72,7 @@ public class BikeController {
     }
 
     @PostMapping("/{inventoryNumber}/rentals")
-    public ResponseEntity<RentalView> rent(@PathVariable String inventoryNumber, @Valid @RequestBody RentalCreate rental) {
+    public ResponseEntity<RentalView> rent(@PathVariable String inventoryNumber, @Valid @RequestBody RentalCreateCmd rental) {
         RentalView created = bikeService.rent(inventoryNumber, rental);
         return ResponseEntity
                 .created(linkTo(methodOn(BikeController.class).rental(inventoryNumber, created.id())).toUri())

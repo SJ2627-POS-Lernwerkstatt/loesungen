@@ -4,10 +4,11 @@ import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import restfulapi.service.Category;
-import restfulapi.service.CourseCreate;
+import restfulapi.service.CourseCreateCmd;
 import restfulapi.service.CourseService;
-import restfulapi.service.CourseUpdate;
+import restfulapi.service.CourseUpdateCmd;
 import restfulapi.service.CourseView;
+import restfulapi.service.ParticipantCmd;
 import restfulapi.service.ParticipantDto;
 
 import java.util.List;
@@ -38,7 +39,7 @@ public class CourseController {
     }
 
     @PostMapping
-    public ResponseEntity<CourseView> create(@Valid @RequestBody CourseCreate course) {
+    public ResponseEntity<CourseView> create(@Valid @RequestBody CourseCreateCmd course) {
         CourseView created = courseService.create(course);
         return ResponseEntity
                 .created(linkTo(methodOn(CourseController.class).findByCode(created.code())).toUri())
@@ -46,7 +47,7 @@ public class CourseController {
     }
 
     @PatchMapping("/{code}")
-    public CourseView update(@PathVariable String code, @Valid @RequestBody CourseUpdate update) {
+    public CourseView update(@PathVariable String code, @Valid @RequestBody CourseUpdateCmd update) {
         return courseService.update(code, update);
     }
 
@@ -62,7 +63,7 @@ public class CourseController {
     }
 
     @PostMapping("/{code}/participants")
-    public ResponseEntity<ParticipantDto> register(@PathVariable String code, @Valid @RequestBody ParticipantDto participant) {
+    public ResponseEntity<ParticipantDto> register(@PathVariable String code, @Valid @RequestBody ParticipantCmd participant) {
         ParticipantDto registered = courseService.register(code, participant);
         return ResponseEntity
                 .created(linkTo(methodOn(CourseController.class).participants(code)).slash(registered.email()).toUri())

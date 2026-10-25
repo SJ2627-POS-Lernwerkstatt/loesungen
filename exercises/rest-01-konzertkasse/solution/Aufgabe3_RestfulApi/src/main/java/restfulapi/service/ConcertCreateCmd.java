@@ -10,7 +10,7 @@ import jakarta.validation.constraints.Positive;
 
 import java.time.LocalDateTime;
 
-public record ConcertCreate(
+public record ConcertCreateCmd(
         @NotBlank String artist,
         @NotBlank String venue,
         @NotNull @Future LocalDateTime start,

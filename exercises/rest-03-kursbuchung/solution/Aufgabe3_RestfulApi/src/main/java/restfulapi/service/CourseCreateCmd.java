@@ -11,7 +11,7 @@ import jakarta.validation.constraints.Pattern;
 
 import java.util.List;
 
-public record CourseCreate(
+public record CourseCreateCmd(
         @NotNull @Pattern(regexp = "[A-Z]{2}-\\d{3}") String code,
         @NotBlank String title,
         @NotNull Category category,

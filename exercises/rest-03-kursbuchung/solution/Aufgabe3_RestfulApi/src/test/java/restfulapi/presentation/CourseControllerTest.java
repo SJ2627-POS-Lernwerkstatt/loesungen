@@ -27,8 +27,9 @@ class CourseControllerTest {
 
     private static final SessionDto MONDAY = new SessionDto(LocalDate.of(2026, 11, 23), LocalTime.of(18, 0), LocalTime.of(20, 0), "C.3.07");
     private static final CourseView JAVA = CourseJsonTest.JAVA;
-    private static final CourseCreate CREATE = new CourseCreate("IT-101", "Java für Einsteiger", Category.IT, 12, List.of(MONDAY));
-    private static final ParticipantDto LENA = new ParticipantDto("Lena Berger", "lena@example.com");
+    private static final CourseCreateCmd CREATE = new CourseCreateCmd("IT-101", "Java für Einsteiger", Category.IT, 12, List.of(MONDAY));
+    private static final ParticipantCmd LENA = new ParticipantCmd("Lena Berger", "lena@example.com");
+    private static final ParticipantDto LENA_REGISTERED = new ParticipantDto("Lena Berger", "lena@example.com");
 
     @Autowired
     private MockMvc mockMvc;
@@ -108,12 +109,12 @@ class CourseControllerTest {
 
     @Test
     void verify_patch_only_capacity() throws Exception {
-        when(courseService.update("IT-101", new CourseUpdate(null, 15))).thenReturn(JAVA);
+        when(courseService.update("IT-101", new CourseUpdateCmd(null, 15))).thenReturn(JAVA);
 
         mockMvc.perform(patch("/api/courses/IT-101").contentType(MediaType.APPLICATION_JSON).content("""
                         {"max-participants": 15}"""))
                 .andExpect(status().isOk());
-        verify(courseService).update("IT-101", new CourseUpdate(null, 15));
+        verify(courseService).update("IT-101", new CourseUpdateCmd(null, 15));
     }
 
     @Test
@@ -151,7 +152,7 @@ class CourseControllerTest {
 
     @Test
     void verify_register() throws Exception {
-        when(courseService.register("IT-101", LENA)).thenReturn(LENA);
+        when(courseService.register("IT-101", LENA)).thenReturn(LENA_REGISTERED);
 
         mockMvc.perform(post("/api/courses/IT-101/participants").contentType(MediaType.APPLICATION_JSON).content(json(LENA)))
                 .andExpect(status().isCreated())

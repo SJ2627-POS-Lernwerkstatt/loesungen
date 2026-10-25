@@ -3,5 +3,5 @@ package restfulapi.service;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
-public record RentalCreate(@NotBlank @Email String customer) {
+public record RentalCreateCmd(@NotBlank @Email String customer) {
 }

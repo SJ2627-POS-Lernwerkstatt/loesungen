@@ -17,11 +17,11 @@ public class CourseService {
         return Optional.empty();
     }
 
-    public CourseView create(CourseCreate course) {
+    public CourseView create(CourseCreateCmd course) {
         throw new UnsupportedOperationException("stub");
     }
 
-    public CourseView update(String code, CourseUpdate update) {
+    public CourseView update(String code, CourseUpdateCmd update) {
         throw new CourseNotFoundException(code);
     }
 
@@ -33,7 +33,7 @@ public class CourseService {
         throw new CourseNotFoundException(code);
     }
 
-    public ParticipantDto register(String code, ParticipantDto participant) {
+    public ParticipantDto register(String code, ParticipantCmd participant) {
         throw new CourseNotFoundException(code);
     }
 

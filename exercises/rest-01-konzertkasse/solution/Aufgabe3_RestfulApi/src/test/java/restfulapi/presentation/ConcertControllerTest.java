@@ -30,7 +30,7 @@ class ConcertControllerTest {
     private static final UUID REF = UUID.fromString("1198e346-551a-486a-868c-c7c17f33da38");
     private static final LocalDateTime START = LocalDateTime.of(2030, 5, 17, 20, 0);
     private static final ConcertView WANDA = new ConcertView(REF, "Wanda", "Gasometer", START, 4900, 3000, 120);
-    private static final ConcertCreate CREATE = new ConcertCreate("Wanda", "Gasometer", START, 4900, 3000);
+    private static final ConcertCreateCmd CREATE = new ConcertCreateCmd("Wanda", "Gasometer", START, 4900, 3000);
 
     @Autowired
     private MockMvc mockMvc;
@@ -182,7 +182,7 @@ class ConcertControllerTest {
     @Nested
     class Tickets {
 
-        private final TicketOrder order = new TicketOrder("Lena Berger", "VIP", 2);
+        private final TicketOrderCmd order = new TicketOrderCmd("Lena Berger", "VIP", 2);
 
         @Test
         void verify_tickets() throws Exception {
@@ -229,7 +229,7 @@ class ConcertControllerTest {
         void verify_order_invalid() throws Exception {
             mockMvc.perform(post("/api/concerts/{reference}/tickets", REF)
                             .contentType(MediaType.APPLICATION_JSON)
-                            .content(objectMapper.writeValueAsString(new TicketOrder("Lena", "BALCONY", 7))))
+                            .content(objectMapper.writeValueAsString(new TicketOrderCmd("Lena", "BALCONY", 7))))
                     .andExpect(status().isBadRequest())
                     .andExpect(jsonPath("$.detail", containsString("category")))
                     .andExpect(jsonPath("$.detail", containsString("quantity")));

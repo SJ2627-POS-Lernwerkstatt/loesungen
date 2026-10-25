@@ -153,7 +153,7 @@ class BikeControllerTest {
 
     @Test
     void verify_rent() throws Exception {
-        RentalCreate rental = new RentalCreate("lena@example.com");
+        RentalCreateCmd rental = new RentalCreateCmd("lena@example.com");
         when(bikeService.rent("CITY0001", rental))
                 .thenReturn(new RentalView(17, "lena@example.com", LocalDateTime.of(2026, 11, 2, 8, 0), null));
 

@@ -5,7 +5,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.json.JsonTest;
 import org.springframework.boot.test.json.JacksonTester;
 import restfulapi.service.Category;
-import restfulapi.service.CourseUpdate;
+import restfulapi.service.CourseUpdateCmd;
 import restfulapi.service.CourseView;
 import restfulapi.service.SessionDto;
 
@@ -25,7 +25,7 @@ class CourseJsonTest {
     private JacksonTester<CourseView> view;
 
     @Autowired
-    private JacksonTester<CourseUpdate> update;
+    private JacksonTester<CourseUpdateCmd> update;
 
     @Test
     void verify_view_matches_specification() throws Exception {
@@ -40,6 +40,6 @@ class CourseJsonTest {
     @Test
     void verify_partial_update() throws Exception {
         assertThat(update.parseObject("""
-                {"max-participants": 15}""")).isEqualTo(new CourseUpdate(null, 15));
+                {"max-participants": 15}""")).isEqualTo(new CourseUpdateCmd(null, 15));
     }
 }

@@ -3,10 +3,10 @@ package restfulapi.presentation;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import restfulapi.service.ConcertCreate;
+import restfulapi.service.ConcertCreateCmd;
 import restfulapi.service.ConcertService;
 import restfulapi.service.ConcertView;
-import restfulapi.service.TicketOrder;
+import restfulapi.service.TicketOrderCmd;
 import restfulapi.service.TicketView;
 
 import java.util.List;
@@ -38,7 +38,7 @@ public class ConcertController {
     }
 
     @PostMapping
-    public ResponseEntity<ConcertView> create(@Valid @RequestBody ConcertCreate concert) {
+    public ResponseEntity<ConcertView> create(@Valid @RequestBody ConcertCreateCmd concert) {
         ConcertView created = concertService.create(concert);
         return ResponseEntity
                 .created(linkTo(methodOn(ConcertController.class).findByReference(created.reference())).toUri())
@@ -46,7 +46,7 @@ public class ConcertController {
     }
 
     @PutMapping("/{reference}")
-    public ConcertView replace(@PathVariable UUID reference, @Valid @RequestBody ConcertCreate concert) {
+    public ConcertView replace(@PathVariable UUID reference, @Valid @RequestBody ConcertCreateCmd concert) {
         return concertService.replace(reference, concert);
     }
 
@@ -62,7 +62,7 @@ public class ConcertController {
     }
 
     @PostMapping("/{reference}/tickets")
-    public ResponseEntity<List<TicketView>> order(@PathVariable UUID reference, @Valid @RequestBody TicketOrder order) {
+    public ResponseEntity<List<TicketView>> order(@PathVariable UUID reference, @Valid @RequestBody TicketOrderCmd order) {
         List<TicketView> tickets = concertService.order(reference, order);
         return ResponseEntity
                 .created(linkTo(methodOn(ConcertController.class).tickets(reference)).toUri())

@@ -4,7 +4,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.json.JsonTest;
 import org.springframework.boot.test.json.JacksonTester;
-import restfulapi.service.ConcertCreate;
+import restfulapi.service.ConcertCreateCmd;
 import restfulapi.service.ConcertView;
 
 import java.time.LocalDateTime;
@@ -19,7 +19,7 @@ class ConcertJsonTest {
     private JacksonTester<ConcertView> view;
 
     @Autowired
-    private JacksonTester<ConcertCreate> create;
+    private JacksonTester<ConcertCreateCmd> create;
 
     @Test
     void verify_view_json() throws Exception {
@@ -35,6 +35,6 @@ class ConcertJsonTest {
     void verify_create_json() throws Exception {
         assertThat(create.parseObject("""
                 {"artist": "Wanda", "venue": "Gasometer", "start": "2030-05-17T20:00:00", "ticket-price": 4900, "capacity": 3000}"""))
-                .isEqualTo(new ConcertCreate("Wanda", "Gasometer", LocalDateTime.of(2030, 5, 17, 20, 0), 4900, 3000));
+                .isEqualTo(new ConcertCreateCmd("Wanda", "Gasometer", LocalDateTime.of(2030, 5, 17, 20, 0), 4900, 3000));
     }
 }
