@@ -1,0 +1,10 @@
+{
+  "code": "IT-101",
+  "title": "Java für Einsteiger",
+  "category": "IT",
+  "max-participants": 12,
+  "participants": 3,
+  "sessions": [
+    { "date": "2026-11-23", "from": "18:00:00", "to": "20:00:00", "room": "C.3.07" }
+  ]
+}
