@@ -17,7 +17,7 @@ trap 'rm -rf "$work"' EXIT
 
 python3 "$root/scripts/assemble.py" vorlage "$id" "$work/repo"
 (cd "$work/repo" && git init -q -b main && git add -A && git commit -q -m "Vorlage: $title")
-gh repo create "$ORG/vorlage-$id" --public --description "Vorlage für die Übung „$title“ (POS Lernwerkstatt)" \
+gh repo create "$ORG/vorlage-$id" --public --description "Vorlage für die Übung „${title}“ (POS Lernwerkstatt)" \
     --source "$work/repo" --push
 gh api -X PATCH "repos/$ORG/vorlage-$id" -F is_template=true --jq '.full_name + " is_template=" + (.is_template|tostring)'
 
