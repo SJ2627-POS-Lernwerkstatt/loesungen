@@ -1,0 +1,152 @@
+[
+  {
+    "name": "sender without @Valid",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Shipment.java",
+    "find": "    @NotNull\n    @Valid\n    @Embedded\n    @EmbeddedColumnNaming(\"sender_%s\")",
+    "replace": "    @NotNull\n    @Embedded\n    @EmbeddedColumnNaming(\"sender_%s\")",
+    "fails": [
+      "Address: zip hat 4 bis 5 Zeichen",
+      "Address: country hat 2 Zeichen"
+    ]
+  },
+  {
+    "name": "recipient optional",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Shipment.java",
+    "find": "    @NotNull\n    @Valid\n    @Embedded\n    @EmbeddedColumnNaming(\"recipient_%s\")",
+    "replace": "    @Valid\n    @Embedded\n    @EmbeddedColumnNaming(\"recipient_%s\")",
+    "fails": [
+      "Shipment: sender und recipient sind Pflicht"
+    ]
+  },
+  {
+    "name": "plain column names for recipient",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Shipment.java",
+    "find": "@EmbeddedColumnNaming(\"recipient_%s\")",
+    "replace": "@EmbeddedColumnNaming(\"to_%s\")",
+    "fails": [
+      "Shipment: Spalten sender_* und recipient_*"
+    ]
+  },
+  {
+    "name": "country size not checked",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Address.java",
+    "find": "@NotNull @Size(min = 2, max = 2) String country",
+    "replace": "@NotNull String country",
+    "fails": [
+      "Address: country hat 2 Zeichen"
+    ]
+  },
+  {
+    "name": "tracking number not unique",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Shipment.java",
+    "find": "@Column(length = 13, nullable = false, unique = true)",
+    "replace": "@Column(length = 13, nullable = false)",
+    "fails": [
+      "Shipment: trackingNumber ist eindeutig"
+    ]
+  },
+  {
+    "name": "service level stored as ordinal",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/ServiceLevelConverter.java",
+    "find": "@Converter(autoApply = true)",
+    "replace": "@Converter",
+    "fails": [
+      "Shipment: serviceLevel wird als Code gespeichert"
+    ]
+  },
+  {
+    "name": "converter not null-safe",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/ServiceLevelConverter.java",
+    "find": "return level == null ? null : level.getCode();",
+    "replace": "return level.getCode();",
+    "fails": [
+      "ServiceLevelConverter: null-sicher"
+    ]
+  },
+  {
+    "name": "tracking number digits not checked",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/TrackingNumber.java",
+    "find": "[A-Z]{2}\\\\d{9}[A-Z]{2}",
+    "replace": "[A-Z]{2}.{9}[A-Z]{2}",
+    "fails": [
+      "TrackingNumber: ungültige Werte werden abgelehnt"
+    ]
+  },
+  {
+    "name": "wrong country code",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/TrackingNumber.java",
+    "find": "return value.substring(11);",
+    "replace": "return value.substring(0, 2);",
+    "fails": [
+      "TrackingNumber: countryCode"
+    ]
+  },
+  {
+    "name": "no cascade",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Shipment.java",
+    "find": "@OneToMany(mappedBy = \"shipment\", cascade = CascadeType.ALL, orphanRemoval = true)",
+    "replace": "@OneToMany(mappedBy = \"shipment\", orphanRemoval = true)",
+    "fails": [
+      "Parcel: speichern über die Sendung",
+      "removeParcel löscht das Paket",
+      "Sendung löschen löscht ihre Pakete"
+    ]
+  },
+  {
+    "name": "no orphan removal",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Shipment.java",
+    "find": "@OneToMany(mappedBy = \"shipment\", cascade = CascadeType.ALL, orphanRemoval = true)",
+    "replace": "@OneToMany(mappedBy = \"shipment\", cascade = CascadeType.ALL)",
+    "fails": [
+      "removeParcel löscht das Paket"
+    ]
+  },
+  {
+    "name": "addParcel sets only one side",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Shipment.java",
+    "find": "        parcels.add(parcel);\n        parcel.setShipment(this);",
+    "replace": "        parcels.add(parcel);",
+    "fails": [
+      "Parcel: speichern über die Sendung",
+      "Sendung löschen löscht ihre Pakete",
+      "addParcel setzt beide Seiten",
+      "removeParcel löscht das Paket"
+    ]
+  },
+  {
+    "name": "parcels list exposed",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Shipment.java",
+    "find": "return Collections.unmodifiableList(parcels);",
+    "replace": "return parcels;",
+    "fails": [
+      "getParcels lässt sich von außen nicht ändern"
+    ]
+  },
+  {
+    "name": "parcel shipment optional",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Parcel.java",
+    "find": "    @NotNull\n    @ManyToOne\n    @JoinColumn(name = \"shipment_id\", nullable = false,",
+    "replace": "    @ManyToOne\n    @JoinColumn(name = \"shipment_id\",",
+    "fails": [
+      "Parcel ohne Sendung wird abgelehnt"
+    ]
+  },
+  {
+    "name": "default weight precision",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Parcel.java",
+    "find": "@Column(precision = 5, scale = 2, nullable = false)",
+    "replace": "@Column(nullable = false)",
+    "fails": [
+      "Parcel: weightKg mit Precision 5 und Scale 2"
+    ]
+  },
+  {
+    "name": "unnamed foreign key",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Parcel.java",
+    "find": ", foreignKey = @ForeignKey(name = \"fk_parcel_shipment\"))",
+    "replace": ")",
+    "fails": [
+      "Fremdschlüssel fk_parcel_shipment"
+    ]
+  }
+]

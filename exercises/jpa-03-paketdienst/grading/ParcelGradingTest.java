@@ -122,6 +122,7 @@ class ParcelGradingTest {
         shipment.addParcel(new Parcel("Bücher", new BigDecimal("4.20"), false));
         shipmentRepository.save(shipment);
         entityManager.flush();
+        assertThat(parcelRepository.count()).as("Parcels vor dem Löschen der Sendung").isEqualTo(1);
 
         shipmentRepository.delete(shipment);
         entityManager.flush();

@@ -1,0 +1,210 @@
+[
+  {
+    "name": "last name optional",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Person.java",
+    "find": "    @NotNull\n    @Size(max = 64)\n    @Column(length = 64, nullable = false)\n    private String lastName;",
+    "replace": "    @Size(max = 64)\n    @Column(length = 64)\n    private String lastName;",
+    "fails": [
+      "Person: firstName, lastName und dateOfBirth sind Pflicht"
+    ]
+  },
+  {
+    "name": "no cascade to person",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/PersonRole.java",
+    "find": "@ManyToOne(optional = false, cascade = CascadeType.PERSIST)",
+    "replace": "@ManyToOne(optional = false)",
+    "fails": [
+      "Attendee: speichern und lesen mit Person",
+      "Attendee: ticketNumber ist eindeutig",
+      "PersonRoleRepository liefert Speaker und Attendee",
+      "Speaker: speakerCode ist eindeutig",
+      "Speaker: speichern und lesen mit Person",
+      "Speakers: Event mit zwei Speakern speichern und lesen",
+      "TimeSlot: speichern über das Event, mit Attendees",
+      "findAttendeeCounts: verschiedene Teilnehmende pro Event",
+      "findByLastNameIgnoreCase",
+      "findByRoomFloor",
+      "findOverview: Format, Titel, Raumnummer und Sitzplätze"
+    ]
+  },
+  {
+    "name": "person optional",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/PersonRole.java",
+    "find": "    @NotNull\n    @ManyToOne(optional = false, cascade = CascadeType.PERSIST)\n    @JoinColumn(name = \"person_id\", nullable = false,",
+    "replace": "    @ManyToOne(cascade = CascadeType.PERSIST)\n    @JoinColumn(name = \"person_id\",",
+    "fails": [
+      "PersonRole: person ist Pflicht"
+    ]
+  },
+  {
+    "name": "speaker code not unique",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Speaker.java",
+    "find": "@Column(length = 4, unique = true)",
+    "replace": "@Column(length = 4)",
+    "fails": [
+      "Speaker: speakerCode ist eindeutig"
+    ]
+  },
+  {
+    "name": "ticket number optional",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Attendee.java",
+    "find": "    @NotNull\n    @Column(length = 9, unique = true)",
+    "replace": "    @Column(length = 9, unique = true)",
+    "fails": [
+      "Attendee: ticketNumber ist eindeutig"
+    ]
+  },
+  {
+    "name": "speaker code length not checked",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/SpeakerCode.java",
+    "find": "[A-Z]{2,4}",
+    "replace": "[A-Z]+",
+    "fails": [
+      "SpeakerCode und TicketNumber: ungültige Werte werden abgelehnt"
+    ]
+  },
+  {
+    "name": "ticket digits not checked",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/TicketNumber.java",
+    "find": "[A-Z]{3}\\\\d{6}",
+    "replace": "[A-Z]{3}.{6}",
+    "fails": [
+      "SpeakerCode und TicketNumber: ungültige Werte werden abgelehnt"
+    ]
+  },
+  {
+    "name": "format stored as ordinal",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/EventFormatConverter.java",
+    "find": "@Converter(autoApply = true)",
+    "replace": "@Converter",
+    "fails": [
+      "ConferenceEvent: format wird als Code gespeichert"
+    ]
+  },
+  {
+    "name": "format converter not null-safe",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/EventFormatConverter.java",
+    "find": "return format == null ? null : format.getCode();",
+    "replace": "return format.getCode();",
+    "fails": [
+      "EventFormat: Codes und null-sicherer Converter"
+    ]
+  },
+  {
+    "name": "room without @NotNull",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/ConferenceEvent.java",
+    "find": "    @NotNull\n    @Valid\n    @Embedded",
+    "replace": "    @Valid\n    @Embedded",
+    "fails": [
+      "ConferenceEvent: title, format und room sind Pflicht"
+    ]
+  },
+  {
+    "name": "default join table for speakers",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/ConferenceEvent.java",
+    "find": "    @ManyToMany\n    @JoinTable(name = \"event_speakers\",",
+    "replace": "    @ManyToMany\n    @JoinTable(name = \"conference_event_speakers\",",
+    "fails": [
+      "Speakers: Event mit zwei Speakern speichern und lesen"
+    ]
+  },
+  {
+    "name": "speakers exposed",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/ConferenceEvent.java",
+    "find": "return Collections.unmodifiableSet(speakers);",
+    "replace": "return speakers;",
+    "fails": [
+      "getSpeakers und getTimeSlots lassen sich von außen nicht ändern"
+    ]
+  },
+  {
+    "name": "no cascade to slots",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/ConferenceEvent.java",
+    "find": "@OneToMany(mappedBy = \"event\", cascade = CascadeType.ALL, orphanRemoval = true)",
+    "replace": "@OneToMany(mappedBy = \"event\", orphanRemoval = true)",
+    "fails": [
+      "TimeSlot: speichern über das Event, mit Attendees",
+      "findAttendeeCounts: verschiedene Teilnehmende pro Event",
+      "removeTimeSlot löscht den Slot"
+    ]
+  },
+  {
+    "name": "no orphan removal",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/ConferenceEvent.java",
+    "find": "@OneToMany(mappedBy = \"event\", cascade = CascadeType.ALL, orphanRemoval = true)",
+    "replace": "@OneToMany(mappedBy = \"event\", cascade = CascadeType.ALL)",
+    "fails": [
+      "removeTimeSlot löscht den Slot"
+    ]
+  },
+  {
+    "name": "slot event optional",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/TimeSlot.java",
+    "find": "    @NotNull\n    @ManyToOne\n    @JoinColumn(name = \"event_id\", nullable = false,",
+    "replace": "    @ManyToOne\n    @JoinColumn(name = \"event_id\",",
+    "fails": [
+      "TimeSlot ohne Event wird abgelehnt"
+    ]
+  },
+  {
+    "name": "plain time column names",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/TimeSlot.java",
+    "find": "@Column(name = \"time_from\", nullable = false)",
+    "replace": "@Column(name = \"start_time\", nullable = false)",
+    "fails": [
+      "TimeSlot: Spalten slot_day, time_from und time_to"
+    ]
+  },
+  {
+    "name": "attendees join table renamed",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/TimeSlot.java",
+    "find": "@JoinTable(name = \"slot_attendees\",",
+    "replace": "@JoinTable(name = \"time_slot_attendees\",",
+    "fails": [
+      "TimeSlot: speichern über das Event, mit Attendees"
+    ]
+  },
+  {
+    "name": "case-sensitive last name",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/persistence/PersonRepository.java",
+    "find": "findByLastNameIgnoreCase",
+    "replace": "findByLastName",
+    "fails": "all"
+  },
+  {
+    "name": "room number without dots",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/persistence/ConferenceEventRepository.java",
+    "find": "concat(e.room.building, '.', e.room.floor, '.', e.room.roomNo)",
+    "replace": "concat(e.room.building, e.room.floor, e.room.roomNo)",
+    "fails": [
+      "findOverview: Format, Titel, Raumnummer und Sitzplätze"
+    ]
+  },
+  {
+    "name": "overview unsorted",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/persistence/ConferenceEventRepository.java",
+    "find": "            from ConferenceEvent e\n            order by e.title",
+    "replace": "            from ConferenceEvent e\n            order by e.room.seats",
+    "fails": [
+      "findOverview: Format, Titel, Raumnummer und Sitzplätze"
+    ]
+  },
+  {
+    "name": "attendees counted per slot",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/persistence/ConferenceEventRepository.java",
+    "find": "count(distinct a)",
+    "replace": "count(a)",
+    "fails": [
+      "findAttendeeCounts: verschiedene Teilnehmende pro Event"
+    ]
+  },
+  {
+    "name": "inner join drops empty events",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/persistence/ConferenceEventRepository.java",
+    "find": "from ConferenceEvent e left join e.timeSlots s left join s.attendees a",
+    "replace": "from ConferenceEvent e join e.timeSlots s join s.attendees a",
+    "fails": [
+      "findAttendeeCounts: verschiedene Teilnehmende pro Event"
+    ]
+  }
+]
