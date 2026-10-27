@@ -1,0 +1,51 @@
+[
+  {
+    "name": "fee without precision",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Member.java",
+    "find": "@Column(precision = 6, scale = 2, nullable = false)",
+    "replace": "@Column(nullable = false)",
+    "fails": ["Member: monthlyFee mit Precision 6 und Scale 2"]
+  },
+  {
+    "name": "department name not unique",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Department.java",
+    "find": "@Column(length = 50, nullable = false, unique = true)",
+    "replace": "@Column(length = 50, nullable = false)",
+    "fails": ["Department: name ist eindeutig"]
+  },
+  {
+    "name": "maxGroupSize nullable",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Department.java",
+    "find": "    @NotNull\n    @Column(nullable = false)\n    private Integer maxGroupSize;",
+    "replace": "    @Column\n    private Integer maxGroupSize;",
+    "fails": ["Department: maxGroupSize ist Pflicht"]
+  },
+  {
+    "name": "join table renamed",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Member.java",
+    "find": "@JoinTable(name = \"member_departments\",",
+    "replace": "@JoinTable(name = \"member_groups\",",
+    "fails": ["Join-Tabelle member_departments mit benannten Fremdschlüsseln"]
+  },
+  {
+    "name": "member FK without name",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Member.java",
+    "find": "joinColumns = @JoinColumn(name = \"member_id\",\n                    foreignKey = @ForeignKey(name = \"fk_member_departments_member\")),",
+    "replace": "joinColumns = @JoinColumn(name = \"member_id\"),",
+    "fails": ["Join-Tabelle member_departments mit benannten Fremdschlüsseln"]
+  },
+  {
+    "name": "helper does not link the member side",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Member.java",
+    "find": "    public void addDepartment(Department department) {\n        departments.add(department);\n        department.getMutableMembers().add(this);\n    }",
+    "replace": "    public void addDepartment(Department department) {\n    }",
+    "fails": ["Member: Abteilungen nach dem Neuladen", "Department: Mitglieder nach dem Neuladen"]
+  },
+  {
+    "name": "members getter exposes the live list",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Department.java",
+    "find": "    public List<Member> getMembers() {\n        return Collections.unmodifiableList(members);\n    }",
+    "replace": "    public List<Member> getMembers() {\n        return members;\n    }",
+    "fails": ["Department: getMembers() ist unveränderlich"]
+  }
+]

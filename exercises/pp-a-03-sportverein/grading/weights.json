@@ -1,0 +1,14 @@
+{
+  "Member: speichern und lesen": 2,
+  "Member: protected Konstruktor ohne Parameter": 1,
+  "Member: monthlyFee mit Precision 6 und Scale 2": 1,
+  "Member: name, joinDate und monthlyFee sind Pflicht": 1,
+  "MemberRepository: findByMonthlyFeeGreaterThan": 2,
+  "Department: speichern und lesen": 1,
+  "Department: name ist eindeutig": 1,
+  "Department: maxGroupSize ist Pflicht": 1,
+  "Member: Abteilungen nach dem Neuladen": 2,
+  "Department: Mitglieder nach dem Neuladen": 2,
+  "Join-Tabelle member_departments mit benannten Fremdschlüsseln": 2,
+  "Department: getMembers() ist unveränderlich": 1
+}

@@ -1,0 +1,51 @@
+[
+  {
+    "name": "species codes swapped",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Species.java",
+    "find": "    KATZE(\"K\"),",
+    "replace": "    KATZE(\"H\"),",
+    "fails": ["Animal: species wird als Code gespeichert", "Species: Codes und fromCode"]
+  },
+  {
+    "name": "kennel FK without name",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Animal.java",
+    "find": "@JoinColumn(name = \"kennel_id\", foreignKey = @ForeignKey(name = \"fk_animal_kennel\"))",
+    "replace": "@JoinColumn(name = \"kennel_id\")",
+    "fails": ["Animal: benannter Fremdschlüssel fk_animal_kennel"]
+  },
+  {
+    "name": "kennel number not unique",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Kennel.java",
+    "find": "@Column(nullable = false, unique = true)",
+    "replace": "@Column(nullable = false)",
+    "fails": ["Kennel: Nummer ist eindeutig"]
+  },
+  {
+    "name": "collection table renamed",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Animal.java",
+    "find": "@CollectionTable(name = \"animal_vaccinations\",",
+    "replace": "@CollectionTable(name = \"animal_jabs\",",
+    "fails": ["Animal: Impfungen liegen in der Tabelle animal_vaccinations"]
+  },
+  {
+    "name": "species nullable",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Animal.java",
+    "find": "    @NotNull\n    @Column(length = 1, nullable = false)\n    private Species species;",
+    "replace": "    @Column(length = 1)\n    private Species species;",
+    "fails": ["Animal: species ist Pflicht"]
+  },
+  {
+    "name": "assignKennel does nothing",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Animal.java",
+    "find": "    public void assignKennel(Kennel kennel) {\n        this.kennel = kennel;\n    }",
+    "replace": "    public void assignKennel(Kennel kennel) {\n    }",
+    "fails": ["Animal: speichern und lesen"]
+  },
+  {
+    "name": "addVaccination does nothing",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Animal.java",
+    "find": "    public void addVaccination(Vaccination vaccination) {\n        vaccinations.add(vaccination);\n    }",
+    "replace": "    public void addVaccination(Vaccination vaccination) {\n    }",
+    "fails": ["Animal: Impfungen speichern und lesen"]
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "Wine: speichern und lesen": 2,
+  "Wine: protected Konstruktor ohne Parameter": 1,
+  "Wine: pricePerBottle mit Precision 6 und Scale 2": 1,
+  "Wine: vintage und quantity sind Pflicht": 1,
+  "Sale: speichern und lesen": 2,
+  "Sale: protected Konstruktor ohne Parameter": 1,
+  "Sale: bottles sind Pflicht": 1,
+  "Sale: benannter Fremdschlüssel fk_sale_wine": 1,
+  "SaleRepository: totalBottles ohne Zeilen": 2,
+  "SaleRepository: totalBottles zählt alle Flaschen": 2,
+  "WineRepository: stockRows als Projektion": 2,
+  "SaleRepository: averagePriceByVintage nur ein Jahrgang": 1
+}

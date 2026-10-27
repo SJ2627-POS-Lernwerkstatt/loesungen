@@ -1,0 +1,14 @@
+{
+  "Animal: speichern und lesen": 2,
+  "Animal: protected Konstruktor ohne Parameter": 1,
+  "Animal: species wird als Code gespeichert": 2,
+  "Animal: name ist Pflicht": 1,
+  "Animal: species ist Pflicht": 1,
+  "Species: Codes und fromCode": 1,
+  "SpeciesConverter: null-sicher": 1,
+  "Kennel: speichern und lesen": 1,
+  "Kennel: Nummer ist eindeutig": 2,
+  "Animal: benannter Fremdschlüssel fk_animal_kennel": 1,
+  "Animal: Impfungen speichern und lesen": 2,
+  "Animal: Impfungen liegen in der Tabelle animal_vaccinations": 2
+}
