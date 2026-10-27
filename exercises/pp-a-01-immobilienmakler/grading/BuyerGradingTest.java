@@ -9,7 +9,9 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import ormapping.model.Buyer;
 import ormapping.model.EmailAddress;
+import ormapping.model.Viewing;
 import ormapping.persistence.BuyerRepository;
+import ormapping.persistence.ViewingRepository;
 
 import javax.sql.DataSource;
 
@@ -26,10 +28,14 @@ class BuyerGradingTest {
     private BuyerRepository repository;
 
     @Autowired
+    private ViewingRepository viewingRepository;
+
+    @Autowired
     private DataSource dataSource;
 
     @BeforeEach
     void clean() {
+        viewingRepository.deleteAll();
         repository.deleteAll();
     }
 

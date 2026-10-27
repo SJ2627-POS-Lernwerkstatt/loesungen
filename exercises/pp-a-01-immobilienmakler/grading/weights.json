@@ -11,6 +11,6 @@
   "Buyer: email wird als String gespeichert": 1,
   "Buyer: email ist eindeutig": 1,
   "Buyer: name und email sind Pflicht": 1,
-  "Viewing: über die Beziehungen speichern und lesen": 2,
+  "Viewing: über die Beziehung speichern und lesen": 2,
   "Viewing: benannte Fremdschlüssel": 1
 }

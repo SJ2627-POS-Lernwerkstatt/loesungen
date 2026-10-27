@@ -9,7 +9,9 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import ormapping.model.Address;
 import ormapping.model.Property;
+import ormapping.model.Viewing;
 import ormapping.persistence.PropertyRepository;
+import ormapping.persistence.ViewingRepository;
 
 import javax.sql.DataSource;
 import java.math.BigDecimal;
@@ -30,10 +32,14 @@ class PropertyGradingTest {
     private PropertyRepository repository;
 
     @Autowired
+    private ViewingRepository viewingRepository;
+
+    @Autowired
     private DataSource dataSource;
 
     @BeforeEach
     void clean() {
+        viewingRepository.deleteAll();
         repository.deleteAll();
     }
 

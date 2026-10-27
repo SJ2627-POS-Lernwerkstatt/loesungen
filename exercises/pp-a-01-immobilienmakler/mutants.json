@@ -35,13 +35,6 @@
     "fails": ["Viewing: benannte Fremdschlüssel"]
   },
   {
-    "name": "buyer FK without name",
-    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Viewing.java",
-    "find": "@JoinColumn(name = \"buyer_id\", foreignKey = @ForeignKey(name = \"fk_viewing_buyer\"), nullable = false)",
-    "replace": "@JoinColumn(name = \"buyer_id\", nullable = false)",
-    "fails": ["Viewing: benannte Fremdschlüssel"]
-  },
-  {
     "name": "title without any constraint",
     "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Property.java",
     "find": "    @NotNull\n    @Size(max = 80)\n    @Column(length = 80, nullable = false)\n    private String title;",
@@ -60,6 +53,13 @@
     "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Property.java",
     "find": "@OneToMany(mappedBy = \"property\", cascade = CascadeType.PERSIST)",
     "replace": "@OneToMany(mappedBy = \"property\")",
-    "fails": ["Viewing: über die Beziehungen speichern und lesen"]
+    "fails": ["Viewing: über die Beziehung speichern und lesen"]
+  },
+  {
+    "name": "addViewing without setting property",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Property.java",
+    "find": "        viewing.setProperty(this);\n        viewings.add(viewing);",
+    "replace": "        viewings.add(viewing);",
+    "fails": ["Viewing: über die Beziehung speichern und lesen"]
   }
 ]

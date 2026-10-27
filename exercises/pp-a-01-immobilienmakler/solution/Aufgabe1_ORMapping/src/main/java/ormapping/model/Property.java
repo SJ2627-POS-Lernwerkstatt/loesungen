@@ -5,7 +5,6 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.OneToMany;
-import jakarta.persistence.PreRemove;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -58,11 +57,6 @@ public class Property extends AbstractPersistable<Long> {
     public void removeViewing(Viewing viewing) {
         viewings.remove(viewing);
         viewing.setProperty(null);
-    }
-
-    @PreRemove
-    void detachViewings() {
-        viewings.forEach(v -> v.setProperty(null));
     }
 
     public String getTitle() {

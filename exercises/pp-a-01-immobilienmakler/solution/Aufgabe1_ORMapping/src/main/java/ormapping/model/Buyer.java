@@ -1,10 +1,8 @@
 package ormapping.model;
 
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.OneToMany;
-import jakarta.persistence.PreRemove;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import org.springframework.data.jpa.domain.AbstractPersistable;
@@ -25,7 +23,8 @@ public class Buyer extends AbstractPersistable<Long> {
     @Column(length = 120, nullable = false, unique = true)
     private EmailAddress email;
 
-    @OneToMany(mappedBy = "buyer", cascade = CascadeType.PERSIST)
+    // Lesende Referenz: gespeichert wird das Viewing über die Kaskade der Property.
+    @OneToMany(mappedBy = "buyer")
     private List<Viewing> viewings = new ArrayList<>();
 
     protected Buyer() {
@@ -44,11 +43,6 @@ public class Buyer extends AbstractPersistable<Long> {
     public void removeViewing(Viewing viewing) {
         viewings.remove(viewing);
         viewing.setBuyer(null);
-    }
-
-    @PreRemove
-    void detachViewings() {
-        viewings.forEach(v -> v.setBuyer(null));
     }
 
     public String getName() {

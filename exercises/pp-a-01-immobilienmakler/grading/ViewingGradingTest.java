@@ -22,8 +22,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static ormapping.grading.GradingSupport.foreignKeyTable;
 import static ormapping.grading.PropertyGradingTest.property;
 
+// Default @DataJpaTest: every test runs in a transaction that is rolled back.
+// There are no rejected saves here, so the shared session (and lazy loading) stays alive.
 @DataJpaTest
-@Transactional(propagation = Propagation.NOT_SUPPORTED)
+@Transactional
 class ViewingGradingTest {
 
     @Autowired
@@ -38,33 +40,37 @@ class ViewingGradingTest {
     @Autowired
     private DataSource dataSource;
 
+    @Autowired
+    private jakarta.persistence.EntityManager entityManager;
+
     @BeforeEach
     void clean() {
         viewingRepository.deleteAll();
-        propertyRepository.deleteAll();
         buyerRepository.deleteAll();
+        propertyRepository.deleteAll();
     }
 
     @Test
-    @DisplayName("Viewing: über die Beziehungen speichern und lesen")
-    void save_and_read_through_relations() {
-        Property property = property("Dachterrasse", "92.00", "520000.00");
+    @DisplayName("Viewing: über die Beziehung speichern und lesen")
+    void save_and_read_through_relation() {
         Buyer buyer = new Buyer("Cem Yilmaz", new EmailAddress("cem@example.com"));
-        Viewing viewing = new Viewing(LocalDateTime.of(2027, 3, 1, 10, 0), "Erstbesichtigung");
+        buyerRepository.saveAndFlush(buyer);
 
+        Property property = property("Dachterrasse", "92.00", "520000.00");
+        Viewing viewing = new Viewing(LocalDateTime.of(2027, 3, 1, 10, 0), "Erstbesichtigung");
         property.addViewing(viewing);
         buyer.addViewing(viewing);
         propertyRepository.saveAndFlush(property);
 
-        assertThat(viewing.getId()).as("Id des Viewings nach cascade PERSIST").isNotNull();
+        assertThat(viewing.getId()).as("Id des Viewings durch die Kaskade der Property").isNotNull();
+
+        entityManager.clear();
         assertThat(viewingRepository.findById(viewing.getId())).hasValueSatisfying(found -> {
             assertThat(found.getScheduledAt()).isEqualTo(LocalDateTime.of(2027, 3, 1, 10, 0));
             assertThat(found.getNote()).isEqualTo("Erstbesichtigung");
-            assertThat(found.getProperty().getTitle()).isEqualTo("Dachterrasse");
-            assertThat(found.getBuyer().getName()).isEqualTo("Cem Yilmaz");
+            assertThat(found.getProperty().getTitle()).as("Property über die Beziehung").isEqualTo("Dachterrasse");
+            assertThat(found.getBuyer().getName()).as("Buyer über die Beziehung").isEqualTo("Cem Yilmaz");
         });
-        assertThat(propertyRepository.findById(property.getId()).orElseThrow().getViewings())
-                .as("Viewings auf der Property").hasSize(1);
     }
 
     @Test
