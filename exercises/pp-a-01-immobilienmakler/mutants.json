@@ -1,0 +1,65 @@
+[
+  {
+    "name": "email not unique",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Buyer.java",
+    "find": "@Column(length = 120, nullable = false, unique = true)",
+    "replace": "@Column(length = 120, nullable = false)",
+    "fails": ["Buyer: email ist eindeutig"]
+  },
+  {
+    "name": "price without precision",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Property.java",
+    "find": "@Column(precision = 10, scale = 2, nullable = false)",
+    "replace": "@Column(nullable = false)",
+    "fails": ["Property: price mit Precision 10 und Scale 2"]
+  },
+  {
+    "name": "areaSqm with wrong precision",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Property.java",
+    "find": "@Column(precision = 6, scale = 2, nullable = false)",
+    "replace": "@Column(precision = 8, scale = 2, nullable = false)",
+    "fails": ["Property: areaSqm mit Precision 6 und Scale 2"]
+  },
+  {
+    "name": "location without @Valid",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Property.java",
+    "find": "    @NotNull\n    @Valid\n    @Embedded",
+    "replace": "    @NotNull\n    @Embedded",
+    "fails": ["Property: eingebettete Adresse ist Pflicht"]
+  },
+  {
+    "name": "property FK without name",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Viewing.java",
+    "find": "@JoinColumn(name = \"property_id\", foreignKey = @ForeignKey(name = \"fk_viewing_property\"), nullable = false)",
+    "replace": "@JoinColumn(name = \"property_id\", nullable = false)",
+    "fails": ["Viewing: benannte Fremdschlüssel"]
+  },
+  {
+    "name": "buyer FK without name",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Viewing.java",
+    "find": "@JoinColumn(name = \"buyer_id\", foreignKey = @ForeignKey(name = \"fk_viewing_buyer\"), nullable = false)",
+    "replace": "@JoinColumn(name = \"buyer_id\", nullable = false)",
+    "fails": ["Viewing: benannte Fremdschlüssel"]
+  },
+  {
+    "name": "title without any constraint",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Property.java",
+    "find": "    @NotNull\n    @Size(max = 80)\n    @Column(length = 80, nullable = false)\n    private String title;",
+    "replace": "    @Column(length = 80)\n    private String title;",
+    "fails": ["Property: Pflichtfelder sind nicht null"]
+  },
+  {
+    "name": "converter stores upper case",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/EmailAddressConverter.java",
+    "find": "return attribute == null ? null : attribute.value();",
+    "replace": "return attribute == null ? null : attribute.value().toUpperCase();",
+    "fails": ["Buyer: speichern und lesen", "Buyer: email wird als String gespeichert"]
+  },
+  {
+    "name": "cascade removed",
+    "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Property.java",
+    "find": "@OneToMany(mappedBy = \"property\", cascade = CascadeType.PERSIST)",
+    "replace": "@OneToMany(mappedBy = \"property\")",
+    "fails": ["Viewing: über die Beziehungen speichern und lesen"]
+  }
+]

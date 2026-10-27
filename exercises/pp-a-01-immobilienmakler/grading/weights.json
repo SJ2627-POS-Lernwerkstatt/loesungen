@@ -1,0 +1,16 @@
+{
+  "Property: speichern und lesen": 2,
+  "Property: protected Konstruktor ohne Parameter": 1,
+  "Property: areaSqm mit Precision 6 und Scale 2": 1,
+  "Property: price mit Precision 10 und Scale 2": 1,
+  "Property: eingebettete Adresse ist Pflicht": 1,
+  "Property: Pflichtfelder sind nicht null": 1,
+  "PropertyRepository: findByAreaSqmGreaterThan": 1,
+  "Buyer: speichern und lesen": 2,
+  "Buyer: protected Konstruktor ohne Parameter": 1,
+  "Buyer: email wird als String gespeichert": 1,
+  "Buyer: email ist eindeutig": 1,
+  "Buyer: name und email sind Pflicht": 1,
+  "Viewing: über die Beziehungen speichern und lesen": 2,
+  "Viewing: benannte Fremdschlüssel": 1
+}
