@@ -1,0 +1,8 @@
+{
+  "layout": "full",
+  "grading": "teacher",
+  "reuse": {
+    "Aufgabe3_BusinessService": "pp-bc-04-bonus-und-anmeldungen",
+    "Aufgabe4_RestfulApi": "pp-bc-03-energie-und-sensorwerte"
+  }
+}
