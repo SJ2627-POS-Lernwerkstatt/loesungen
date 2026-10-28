@@ -2,8 +2,8 @@
   {
     "name": "species codes swapped",
     "file": "Aufgabe1_ORMapping/src/main/java/ormapping/model/Species.java",
-    "find": "    KATZE(\"K\"),",
-    "replace": "    KATZE(\"H\"),",
+    "find": "    CAT(\"C\"),",
+    "replace": "    CAT(\"D\"),",
     "fails": ["Animal: species wird als Code gespeichert", "Species: Codes und fromCode"]
   },
   {

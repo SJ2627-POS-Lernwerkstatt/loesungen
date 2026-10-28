@@ -14,10 +14,10 @@ class SpeciesConverterGradingTest {
     @Test
     @DisplayName("Species: Codes und fromCode")
     void species_codes() {
-        assertThat(Species.KATZE.getCode()).isEqualTo("K");
-        assertThat(Species.HUND.getCode()).isEqualTo("H");
-        assertThat(Species.MEERSCHWEINCHEN.getCode()).isEqualTo("M");
-        assertThat(Species.fromCode("H")).isEqualTo(Species.HUND);
+        assertThat(Species.CAT.getCode()).isEqualTo("C");
+        assertThat(Species.DOG.getCode()).isEqualTo("D");
+        assertThat(Species.GUINEA_PIG.getCode()).isEqualTo("G");
+        assertThat(Species.fromCode("D")).isEqualTo(Species.DOG);
         assertThatThrownBy(() -> Species.fromCode("Q")).as("fromCode(\"Q\")")
                 .isInstanceOf(IllegalArgumentException.class);
     }

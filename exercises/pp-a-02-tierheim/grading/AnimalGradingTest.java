@@ -51,7 +51,7 @@ class AnimalGradingTest {
     @DisplayName("Animal: speichern und lesen")
     void save_and_read() {
         Kennel kennel = kennelRepository.saveAndFlush(new Kennel(12, "Außengehege Süd"));
-        Animal animal = animal("Bella", Species.KATZE);
+        Animal animal = animal("Bella", Species.CAT);
         animal.assignKennel(kennel);
         Animal saved = repository.saveAndFlush(animal);
 
@@ -59,7 +59,7 @@ class AnimalGradingTest {
         assertThat(repository.findById(saved.getId())).hasValueSatisfying(found -> {
             assertThat(found.getName()).isEqualTo("Bella");
             assertThat(found.getArrivalDate()).isEqualTo(LocalDate.of(2027, 2, 3));
-            assertThat(found.getSpecies()).isEqualTo(Species.KATZE);
+            assertThat(found.getSpecies()).isEqualTo(Species.CAT);
             assertThat(found.getKennel()).as("Kennel über die Beziehung").isNotNull();
             assertThat(found.getKennel().getNumber()).isEqualTo(12);
         });
@@ -74,15 +74,15 @@ class AnimalGradingTest {
     @Test
     @DisplayName("Animal: species wird als Code gespeichert")
     void species_stored_as_code() throws Exception {
-        repository.saveAndFlush(animal("Luna", Species.KATZE));
+        repository.saveAndFlush(animal("Luna", Species.CAT));
 
-        assertThat(firstValue(dataSource, "ANIMAL", "SPECIES")).as("Wert der Spalte SPECIES").hasValue("K");
+        assertThat(firstValue(dataSource, "ANIMAL", "SPECIES")).as("Wert der Spalte SPECIES").hasValue("C");
     }
 
     @Test
     @DisplayName("Animal: name ist Pflicht")
     void name_required() {
-        assertRejected(() -> repository.saveAndFlush(animal(null, Species.HUND)), "name ist null");
+        assertRejected(() -> repository.saveAndFlush(animal(null, Species.DOG)), "name ist null");
     }
 
     @Test

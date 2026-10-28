@@ -41,7 +41,7 @@ class VaccinationGradingTest {
     @Test
     @DisplayName("Animal: Impfungen speichern und lesen")
     void vaccinations_saved_and_read() {
-        Animal luna = animal("Luna", Species.KATZE);
+        Animal luna = animal("Luna", Species.CAT);
         luna.addVaccination(new Vaccination(LocalDate.of(2027, 1, 20), "Staupe"));
         luna.addVaccination(new Vaccination(LocalDate.of(2027, 2, 10), "Tollwut"));
         repository.saveAndFlush(luna);
@@ -59,7 +59,7 @@ class VaccinationGradingTest {
     @Test
     @DisplayName("Animal: Impfungen liegen in der Tabelle animal_vaccinations")
     void vaccinations_table_name() throws Exception {
-        Animal rex = animal("Rex", Species.HUND);
+        Animal rex = animal("Rex", Species.DOG);
         rex.addVaccination(new Vaccination(LocalDate.of(2027, 2, 1), "Impfung A"));
         repository.saveAndFlush(rex);
 

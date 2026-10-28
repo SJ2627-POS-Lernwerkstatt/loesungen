@@ -1,9 +1,9 @@
 package ormapping.model;
 
 public enum Species {
-    KATZE("K"),
-    HUND("H"),
-    MEERSCHWEINCHEN("M");
+    CAT("C"),
+    DOG("D"),
+    GUINEA_PIG("G");
 
     private final String code;
 
