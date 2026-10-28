@@ -1,0 +1,4 @@
+{
+  "subprojects": ["Aufgabe2_BusinessService", "Aufgabe3_RestfulApi"],
+  "grading": "teacher"
+}

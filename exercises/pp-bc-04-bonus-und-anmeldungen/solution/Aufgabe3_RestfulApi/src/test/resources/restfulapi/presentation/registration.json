@@ -1,0 +1,8 @@
+{
+  "id": 17,
+  "camp-id": "SOMMER-26-1",
+  "child": { "first-name": "Mia", "last-name": "Berger", "birth-date": "2016-04-12" },
+  "guardian": { "name": "Lena Berger", "email": "lena.berger@example.com", "phone": "+43 664 1234567" },
+  "notes": "Vegetarisch",
+  "registered-at": "2026-10-20T18:30:00"
+}
