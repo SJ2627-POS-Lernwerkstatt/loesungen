@@ -1,10 +1,7 @@
 [versions]
 springBootPluginVersion = "4.1.1"
 springDependencyManagementPluginVersion = "1.1.7"
-asciidoctorJvmPluginVersion = "4.0.5"
-openapiGeneratorPluginVersion = "7.25.0"
-googleJibPluginVersion = "3.5.4"
-gradleNodePluginVersion = "7.1.0"
+lombokVersion = "1.18.48"
 
 [libraries]
 # --- Spring Boot starters (versions supplied by the BOM in :_SpringBootParent) ---
@@ -25,6 +22,9 @@ spring-boot-starter-hateoas-test = { module = "org.springframework.boot:spring-b
 # CHECK constraint, e.g. enums mapped with an AttributeConverter, in @DataJpaTest. Fixed in 2.5.252.
 h2 = { module = "com.h2database:h2", version = "2.5.252" }
 
+# --- Code generation (compile time only) ---
+lombok = { module = "org.projectlombok:lombok", version.ref = "lombokVersion" }
+
 # --- Testing ---
 junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
 
@@ -35,12 +35,3 @@ spring-dependency-management-gradle-plugin = { module = "io.spring.dependency-ma
 [plugins]
 spring-boot = { id = "org.springframework.boot", version.ref = "springBootPluginVersion" }
 spring-dependency-management = { id = "io.spring.dependency-management", version.ref = "springDependencyManagementPluginVersion" }
-
-asciidoctor-jvm-convert = { id = "org.asciidoctor.jvm.convert", version.ref = "asciidoctorJvmPluginVersion" }
-asciidoctor-jvm-pdf = { id = "org.asciidoctor.jvm.pdf", version.ref = "asciidoctorJvmPluginVersion" }
-
-openapi-generator = { id = "org.openapi.generator", version.ref = "openapiGeneratorPluginVersion" }
-
-google-jib = { id = "com.google.cloud.tools.jib", version.ref = "googleJibPluginVersion" }
-
-node-gradle = { id = "com.github.node-gradle.node", version.ref = "gradleNodePluginVersion" }

@@ -5,6 +5,11 @@ plugins {
 description = "aufgabe3_restfulapi"
 
 dependencies {
+    compileOnly(libs.lombok)
+    annotationProcessor(libs.lombok)
+    testCompileOnly(libs.lombok)
+    testAnnotationProcessor(libs.lombok)
+
     implementation(libs.spring.boot.starter.webmvc)
     implementation(libs.spring.boot.starter.hateoas)
     implementation(libs.spring.boot.starter.data.jpa)

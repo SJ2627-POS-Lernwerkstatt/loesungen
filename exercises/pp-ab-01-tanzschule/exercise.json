@@ -1,0 +1,4 @@
+{
+  "subprojects": ["Aufgabe1_ORMapping", "Aufgabe2_BusinessService"],
+  "grading": "teacher"
+}
